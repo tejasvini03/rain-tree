@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rain Tree / सामन वृक्ष - Complete Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+ :root {
+      --accent-color: #ff9800; /* orange */
+      --background-color: #fff8f0; /* light warm background */
+      --text-color: #333;
+      --heading-color: #ef6c00; /* deep orange */
+    }
+
+    body {
+      background-color: var(--background-color);
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      margin: 0;
+      padding: 0;
+    }
+
+    .slider {
+      width: 90%;
+      max-width: 700px;
+      height: 400px;
+      position: relative;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #ffcc80;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .slides {
+      width: 400%;
+      height: 100%;
+      display: flex;
+      transition: transform 0.6s ease;
+    }
+
+    .slide {
+      width: 25%;
+      flex-shrink: 0;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    input[type="radio"] { display: none; }
+
+    .navigation-manual {
+      position: absolute;
+      width: 100%;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .manual-btn {
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .manual-btn:hover { background: #fff; }
+
+    #radio1:checked ~ .slides { transform: translateX(0); }
+    #radio2:checked ~ .slides { transform: translateX(-25%); }
+    #radio3:checked ~ .slides { transform: translateX(-50%); }
+    #radio4:checked ~ .slides { transform: translateX(-75%); }
+
+    #radio1:checked ~ .navigation-manual .manual-btn:nth-child(1),
+    #radio2:checked ~ .navigation-manual .manual-btn:nth-child(2),
+    #radio3:checked ~ .navigation-manual .manual-btn:nth-child(3),
+    #radio4:checked ~ .navigation-manual .manual-btn:nth-child(4) {
+      background: #fff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Merriweather', serif;
+      color: var(--heading-color);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    header {
+      background: linear-gradient(to right, #ffb74d, #fff3e0, #fb8c00);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 0.3rem;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(255, 152, 0, 0.3);
+      padding: 1.8rem 2rem;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: transform 0.5s ease, opacity 0.6s ease;
+    }
+
+    section.slide-in-left {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--accent-color);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 1.5rem;
+    }
+
+    p { font-size: 1rem; margin-bottom: 1rem; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .gallery img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 152, 0, 0.5);
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+      .slider { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Rain Tree | सामन वृक्ष</h1>
+  <div class="slider">
+    <input type="radio" name="radio-btn" id="radio1" checked>
+    <input type="radio" name="radio-btn" id="radio2">
+    <input type="radio" name="radio-btn" id="radio3">
+    <input type="radio" name="radio-btn" id="radio4">
+    <div class="slides">
+      <div class="slide"><img src="https://www.lubbockonline.com/gcdn/presto/2021/06/11/NLAJ/1c5cb523-3e5e-4438-b473-8eec256f0dc1-golden_raintree_aj.JPG" alt="Rain Tree"></div>
+      <div class="slide"><img src="https://www.housedigest.com/img/gallery/how-to-successfully-grow-a-golden-rain-tree/l-intro-1651064287.jpg" alt="Rain Tree Canopy"></div>
+      <div class="slide"><img src="https://th.bing.com/th/id/R.00a32ab61f1e0e77deee9b77a9af78be?rik=q2gCVfNZEfinAw&riu=http%3a%2f%2fgarden.org%2fpics%2f2015-06-12%2fhawkarica%2f042bd9.jpg&ehk=BWzGbcMv7%2bZqvHfpNBdi4DrBCu8Mh6xWDgGVmkixRIA%3d&risl=&pid=ImgRaw&r=0" alt="Rain Tree Leaves"></div>
+      <div class="slide"><img src="https://th.bing.com/th/id/R.9e2c700ee9d40d277b7292153645d865?rik=8BSwfF75At6jMg&riu=http%3a%2f%2fverdego.com%2fwp-content%2fuploads%2f2018%2f02%2fgolden-rain-tree.jpg&ehk=HqTLh20fxyb3aT7iAGRqnF1zLIdHpgMe0vDhUGxYPuY%3d&risl=&pid=ImgRaw&r=0" alt="Rain Tree Flowers"></div>
+    </div>
+    <div class="navigation-manual">
+      <label for="radio1" class="manual-btn"></label>
+      <label for="radio2" class="manual-btn"></label>
+      <label for="radio3" class="manual-btn"></label>
+      <label for="radio4" class="manual-btn"></label>
+    </div>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>About Rain Tree / सामन वृक्ष बद्दल</h2>
+    <dl>
+      <dt>Scientific Name:</dt><dd><em>Samanea saman</em></dd>
+      <dt>Family:</dt><dd>Fabaceae</dd>
+      <dt>Height:</dt><dd>15–25 meters</dd>
+      <dt>Native Region:</dt><dd>Central & South America, now widespread in tropics</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Introduction / परिचय</h2>
+    <p>The Rain Tree (<em>Samanea saman</em>) is a large, fast-growing tree with a wide umbrella-shaped canopy, admired for its shade and pinkish powder-puff flowers.</p>
+    <hr>
+    <p>सामन वृक्ष (<em>Samanea saman</em>) हा मोठा, जलद वाढणारा वृक्ष आहे ज्याची छत्रीसारखी पसरट फांदी आणि गुलाबी पावडरसारखी फुले यासाठी प्रसिद्ध आहे.</p>
+  </section>
+
+  <section>
+    <h2>Botanical Characteristics / वनस्पतीशास्त्रीय वैशिष्ट्ये</h2>
+    <ul>
+      <li>Family: Fabaceae</li>
+      <li>Type: Deciduous, shade tree</li>
+      <li>Leaves: Bipinnate, fold at night or rain</li>
+      <li>Flowers: Pink, powder-puff clusters</li>
+      <li>Fruits: Long, dark brown pods</li>
+      <li>Bark: Rough, dark brown</li>
+    </ul>
+    <hr>
+    <ul>
+      <li>कुटुंब: फेबेसी</li>
+      <li>प्रकार: पर्णझडी, सावली देणारा वृक्ष</li>
+      <li>पाने: द्विपर्णयुक्त, पावसात किंवा रात्री दुमडतात</li>
+      <li>फुले: गुलाबी, पावडरसारख्या गाठी</li>
+      <li>फळे: लांब, गडद तपकिरी शेंगा</li>
+      <li>साल: खडबडीत, गडद तपकिरी</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Growth and Lifespan / वाढ आणि आयुष्य</h2>
+    <p>The Rain Tree thrives in tropical climates, grows rapidly, and can live up to 80–100 years.</p>
+    <hr>
+    <p>सामन वृक्ष उष्णकटिबंधीय हवामानात चांगला वाढतो, जलद वाढतो आणि 80–100 वर्षे जगतो.</p>
+  </section>
+
+  <section>
+    <h2>Leaves / पाने</h2>
+    <ul>
+      <li>Bipinnate, small leaflets</li>
+      <li>Fold at night (hence called "Sleeping tree")</li>
+      <li>Light to dark green color</li>
+    </ul>
+    <hr>
+    <ul>
+      <li>द्विपर्णयुक्त, लहान पर्णफळे</li>
+      <li>रात्री दुमडतात (म्हणून "झोपेचे झाड" म्हणतात)</li>
+      <li>फिकट ते गडद हिरवा रंग</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Flowers / फुले</h2>
+    <ul>
+      <li>Pink, powder-puff appearance</li>
+      <li>Bloom during summer</li>
+      <li>Attract bees and butterflies</li>
+    </ul>
+    <hr>
+    <ul>
+      <li>गुलाबी, पावडरसारखी रचना</li>
+      <li>उन्हाळ्यात फुलतात</li>
+      <li>मधमाश्या आणि फुलपाखरे आकर्षित करतात</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Uses and Importance / उपयोग आणि महत्त्व</h2>
+    <p>Rain Tree provides abundant shade, improves soil fertility through nitrogen fixation, and is used for timber, fodder, and as an ornamental avenue tree.</p>
+    <hr>
+    <p>सामन वृक्ष भरपूर सावली देतो, नायट्रोजन स्थिरीकरणाद्वारे मातीची सुपीकता वाढवतो आणि लाकूड, जनावरांचे खाद्य व सजावटीसाठी वापरला जातो.</p>
+  </section>
+
+  <section>
+    <h2>Photo Gallery / छायाचित्रे</h2>
+    <div class="gallery">
+      <img src="https://i.pinimg.com/originals/0f/21/15/0f2115e24fca3142e580228c6c09b3a5.jpg" alt="Rain Tree in bloom" loading="lazy"/>
+      <img src="https://www.myseeds.co/cdn/shop/products/1_dcdfc4f0-1f6f-4aec-84fc-e5d256b9398c_1024x1024.jpg?v=1661379990" alt="Rain Tree Canopy" loading="lazy"/>
+      <img src="https://m.media-amazon.com/images/I/81Pkdyw9xcL.jpg" alt="Rain Tree Flowers" loading="lazy"/>
+    </div>
+  </section>
+</main>
+<script>
+  const sections = document.querySelectorAll('section');
+  function checkSlide() {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach(section => {
+      const sectionTop = section.getBoundingClientRect().top;
+      if (sectionTop < triggerBottom) {
+        section.classList.add('slide-in-left');
+      }
+    });
+  }
+  window.addEventListener('scroll', checkSlide);
+  window.addEventListener('load', checkSlide);
+
+  let currentSlide = 1;
+  const totalSlides = 4;
+  const slideInterval = 3000;
+  function autoSlide() {
+    setInterval(() => {
+      currentSlide = (currentSlide % totalSlides) + 1;
+      document.getElementById(`radio${currentSlide}`).checked = true;
+    }, slideInterval);
+  }
+  window.addEventListener('load', autoSlide);
+</script>
+</body>
+</html>
